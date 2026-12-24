@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>NERO 示教器 V1.0 · 离线演练</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><span data-icon="brand"></span>NERO 示教器 <small>V1.0</small></div>
+ <button class="project" id="project" data-act="project" title="项目菜单 · 新建、打开、另存为、导出数据"><span data-icon="folder"></span><strong id="projectName"></strong><i id="dirty"></i><span data-icon="down"></span></button>
+ <div class="headRight">
+  <button data-act="save" title="保存本地项目文件 (Ctrl+S)"><span data-icon="save"></span><span class="saveTxt">保存</span></button>
+  <b class="vline"></b>
+  <button class="mode" data-act="about"><span data-icon="screen"></span>离线演练</button>
+  <span class="device"><i></i>未连接</span>
+  <button data-act="about" class="connect" title="离线版不包含硬件通信">连接设备</button>
+  <button data-act="help" class="help" title="快速上手 (F1)" aria-label="快速上手"><span data-icon="help"></span></button>
+ </div>
+</header>
+<main>
+ <section class="pane manual" aria-label="手动控制">
+  <div class="paneTitle"><h2><span data-icon="sliders"></span>手动控制</h2><button data-act="pose" class="mini plain" title="批量输入离线关节角"><span data-icon="edit"></span>输入角度</button></div>
+  <div class="inc"><b>点动步长</b><div id="increments" class="seg" role="group" aria-label="点动步长"></div></div>
+  <div id="joints"></div>
+  <div class="gripper">
+   <div><h2><span data-icon="brand"></span>夹爪控制</h2><button id="width" class="plain" data-act="gripSettings" title="设置开度与模拟夹持力"><span id="currentGrip">60 mm</span><span data-icon="gear"></span></button></div>
+   <div class="gripKeys"><button data-act="open"><span data-icon="open"></span>张开</button><button data-act="close"><span data-icon="close"></span>闭合</button></div>
+  </div>
+ </section>
+ <section class="pane middle" aria-label="示教点和机器人示意">
+  <div class="diagramTop">
+   <h2 id="diagramTitle">关节示意</h2><small id="diagramBadge">静态图</small>
+   <button class="mini plain" data-act="toggleView" id="toggleView" title="切换关节示意与坐标读数"><span data-icon="axes"></span>实时坐标</button>
+  </div>
+  <div id="figure">
+   <div class="arm">
+     <img alt="NERO 机械臂静态教学示意，关节位置为示意" src="../assets/nero.png" draggable="false">
+     <div id="hotspots"></div>
+   </div>
+  </div>
+  <div id="coords" hidden></div>
+  <div class="pointHead">
+    <h2>示教点 <em id="pointCount"></em></h2>
+    <button class="primary" data-act="record" title="记录模拟当前位置"><span data-icon="plus"></span>记录点位</button>
+  </div>
+  <div id="points" class="scroll"></div>
+ </section>
+ <section class="pane program" aria-label="程序编辑">
+  <div class="paneTitle">
+   <h2><span data-icon="list"></span>程序编辑</h2>
+   <div class="tools">
+    <button class="plain" data-act="undo" aria-label="撤销" title="撤销 (Ctrl+Z)"><span data-icon="undo"></span></button>
+    <button class="plain" data-act="redo" aria-label="恢复" title="恢复 (Ctrl+Y)"><span data-icon="redo"></span></button>
+    <button class="primary" data-act="add"><span data-icon="plus"></span>添加指令</button>
+   </div>
+  </div>
+  <div class="stepGrid stepHead"><b>序号</b><b>指令</b><b>目标 / 参数</b><button data-act="programMenu" class="plain" aria-label="程序菜单" title="程序操作和实验记录"><span data-icon="dots"></span></button></div>
+  <div id="steps" class="scroll" tabindex="0" aria-label="指令列表"></div>
+  <div class="programBottom">
+    <button data-act="logs" title="查看运行事件与导出 CSV"><span data-icon="log"></span><span id="logLabel">运行记录</span></button>
+    <span id="total"></span>
+    <span id="validation"></span>
+  </div>
+ </section>
+</main>
+<footer>
+ <div id="info" role="status"><span data-icon="info"></span><span id="status">离线演练 · 不发送运动指令</span></div>
+ <button class="speed" data-act="speed" title="设置全局模拟速度上限"><span>速度</span><b id="speed"></b><span data-icon="down"></span></button>
+ <div class="transport">
+  <button data-act="check"><span data-icon="check"></span>校验</button>
+  <button data-act="step"><span data-icon="step"></span>单步</button>
+  <button data-act="run" class="primary"><span data-icon="play"></span><span id="runLabel">运行</span></button>
+  <button data-act="pause"><span data-icon="pause"></span><span id="pauseLabel">本步后暂停</span></button>
+  <button data-act="stop" class="stop"><span data-icon="stop"></span>停止程序</button>
+ </div>
+ <div id="progress"></div>
+</footer>
+<aside id="menu" hidden></aside>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<noscript>离线演练需要启用 JavaScript，请下载到本地后使用浏览器打开。</noscript>
+<script src="kinematics.js"></script>
+<script src="project.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
