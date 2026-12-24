@@ -1,0 +1,2 @@
+# Optional Qt desktop launcher. The standalone HTML does not need any packages.
+PySide6>=6.8.3,<7

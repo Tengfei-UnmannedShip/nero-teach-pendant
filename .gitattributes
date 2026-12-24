@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+NERO_V1.0.html -text linguist-generated=true

@@ -1,0 +1,29 @@
+# Local environment and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Local configuration and classroom data
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.csv
+*.json
+!examples/Block_Pick_Place.json
+data/
+logs/
+captures/
+calibration/
+# Packaged files
+dist/
+build/
+*.zip
+*.bundle
